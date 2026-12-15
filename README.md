@@ -29,3 +29,14 @@ The training fixes the defect where smoke plumes were classified as fire
 
 Open `train_3class_colab.ipynb` in Colab, set the runtime to **T4 GPU**, and run the
 cells. Checkpoints go to `MyDrive/runs/3class_ft2` so they survive a disconnect.
+
+## Static-glare (flicker) filter
+
+| File | Purpose |
+|---|---|
+| `docs/flicker-logic.md` | design of the per-box IoU static-glare filter, constants, latch/unlatch rules, limits |
+| `scripts/flicker_filter.py` | the `FlickerFilter` module (no dependencies beyond numpy) |
+
+Tracks each fire detection over time and suppresses it when confidence, centre and area
+are statistically frozen — lamps, LEDs, headlights and sun glare stop firing alerts,
+while a real flame that starts moving unlatches on the next frame.
